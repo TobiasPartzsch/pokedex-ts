@@ -4,7 +4,7 @@
   "description": "BootDev guilded project for a CLI REPL Pokedex in TypeScript",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "vitest --run",
     "build": "npx tsc",
     "start": "node dist/main.js",
     "dev": "npx tsc && node dist/main.js"
@@ -14,6 +14,8 @@
   "license": "ISC",
   "devDependencies": {
     "@types/node": "^24.2.0",
-    "typescript": "^5.9.2"
-  }
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
+  },
+  "type": "module"
 }
