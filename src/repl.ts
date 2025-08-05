@@ -1,7 +1,4 @@
-import { createInterface } from 'node:readline';
-import { CLICommand } from './command.js';
-import { commandExit } from './command_exit.js';
-import { commandHelp } from './command_help.js';
+import { initState } from "./state.js";
 
 export function cleanInput(input: string): string[] {
     if (input.trim() === "") {
@@ -11,12 +8,8 @@ export function cleanInput(input: string): string[] {
 }
 
 export function startREPL() {
-    const registeredCommands = getCommands();
-    const rl = createInterface({
-        input: process.stdin,
-        output: process.stdout,
-        prompt: ">",
-    });
+    const state = initState();
+    const rl = state.rli
     rl.prompt();
     rl.on("line", (input: string) => {
         const words = cleanInput(input);
@@ -24,29 +17,14 @@ export function startREPL() {
             rl.prompt();
             return;
         }
-        const cmd = registeredCommands[words[0]]
+        const cmd = state.commands[words[0]]
         if (!cmd) {
             console.log("Unknown command");
             rl.prompt();
             return;
         }
-        cmd.callback(registeredCommands);
+        cmd.callback(state);
         rl.prompt();
     });
-}
 
-export function getCommands(): Record<string, CLICommand> {
-    return {
-        exit: {
-            name: "exit",
-            description: "Exits the pokedex",
-            callback: commandExit,
-        },
-        help: {
-            name: "help",
-            description: "Displays how to use all registered commands",
-            callback: commandHelp,
-        },
-        // can add more commands here
-    };
 }
