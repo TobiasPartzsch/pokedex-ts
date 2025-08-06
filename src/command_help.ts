@@ -11,7 +11,4 @@ export async function commandHelp(state: State) {
         const cmdName = key !== cmd.name ? ` (${cmd.name})` : "";
         console.log(`${key}${cmdName}: ${cmd.description}`);
     }
-
-    console.log("Closing the Pokedex... Goodbye!");
-    process.exit();
 };
