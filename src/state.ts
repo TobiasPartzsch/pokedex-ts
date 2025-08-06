@@ -1,5 +1,5 @@
 import { createInterface, type Interface } from "readline";
-import { getCommands } from "./commands.js";
+import { getCommands } from "./commands/commands.js";
 import { PokeAPI } from "./pokeapi.js";
 import { Pokemon } from "./pokeapi_types.js";
 

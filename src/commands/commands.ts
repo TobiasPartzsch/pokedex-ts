@@ -5,7 +5,7 @@ import { commandHelp } from "./command_help.js";
 import { commandInspect } from "./command_inspect.js";
 import { commandMapBack, commandMapForward } from "./command_map.js";
 
-import type { CLICommand } from "./state.js";
+import type { CLICommand } from "../state.js";
 
 export function getCommands(): Record<string, CLICommand> {
     return {
