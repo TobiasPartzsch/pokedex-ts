@@ -1,6 +1,7 @@
 import { createInterface, type Interface } from "readline";
 import { getCommands } from "./commands.js";
-import { PokeAPI, Pokemon } from "./pokeapi.js";
+import { PokeAPI } from "./pokeapi.js";
+import { Pokemon } from "./pokeapi_types.js";
 
 export type CLICommand = {
     name: string;
