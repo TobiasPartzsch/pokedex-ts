@@ -1,4 +1,4 @@
-import { initState } from "./state.js";
+import { State } from "./state";
 
 export function cleanInput(input: string): string[] {
     if (input.trim() === "") {
@@ -7,24 +7,33 @@ export function cleanInput(input: string): string[] {
     return input.trim().toLowerCase().split(/\s+/);
 }
 
-export function startREPL() {
-    const state = initState();
-    const rl = state.rli
-    rl.prompt();
-    rl.on("line", (input: string) => {
+export async function startREPL(state: State) {
+    state.rli.prompt();
+
+    state.rli.on("line", async (input) => {
         const words = cleanInput(input);
         if (words.length === 0) {
-            rl.prompt();
+            state.rli.prompt();
             return;
         }
-        const cmd = state.commands[words[0]]
-        if (!cmd) {
-            console.log("Unknown command");
-            rl.prompt();
-            return;
-        }
-        cmd.callback(state);
-        rl.prompt();
-    });
 
+        const commandName = words[0];
+
+        const cmd = state.commands[commandName];
+        if (!cmd) {
+            console.log(
+                `Unknown command: "${commandName}". Type "help" for a list of commands.`,
+            );
+            state.rli.prompt();
+            return;
+        }
+
+        try {
+            await cmd.callback(state);
+        } catch (e) {
+            console.log((e as Error).message);
+        }
+
+        state.rli.prompt();
+    });
 }
